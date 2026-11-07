@@ -1,0 +1,187 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+  AUDITOR
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  INACTIVE
+}
+
+enum OnboardingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  VAULT
+  SYSTEM_RESERVE
+}
+
+enum AccountStatus {
+  PENDING_APPROVAL
+  ACTIVE
+  FROZEN
+  CLOSED
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAWAL
+  TRANSFER
+}
+
+enum TransactionStatus {
+  COMPLETED
+  FAILED
+  REVERSED
+}
+
+enum LedgerEntryType {
+  DEBIT
+  CREDIT
+}
+
+model User {
+  id              String           @id @default(uuid())
+  email           String           @unique
+  passwordHash    String
+  fullName        String
+  role            Role             @default(USER)
+  status          UserStatus       @default(ACTIVE)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  onboarding      Onboarding?
+  accounts        Account[]
+  idempotencyKeys IdempotencyKey[]
+
+  @@index([email])
+  @@index([role])
+}
+
+model Onboarding {
+  id                  String           @id @default(uuid())
+  userId              String           @unique
+  user                User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dateOfBirth         String
+  address             String
+  governmentIdType    String           // e.g. "PASSPORT", "NATIONAL_ID", "DRIVERS_LICENSE"
+  governmentIdNumber  String
+  status              OnboardingStatus @default(PENDING)
+  rejectionReason     String?
+  reviewedBy          String?          // Admin user ID
+  reviewedAt          DateTime?
+  submittedAt         DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  @@index([status])
+}
+
+model Account {
+  id             String          @id @default(uuid())
+  accountNumber  String          @unique
+  userId         String
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountType    AccountType     @default(CHECKING)
+  currency       String          @default("USD")
+  balanceCents   BigInt          @default(0) // Integer minor units (cents)
+  status         AccountStatus   @default(PENDING_APPROVAL)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  ledgerEntries  LedgerEntry[]
+
+  @@index([accountNumber])
+  @@index([userId])
+  @@index([status])
+}
+
+model Transaction {
+  id                    String            @id @default(uuid())
+  reference             String            @unique
+  type                  TransactionType
+  amountCents           BigInt
+  currency              String            @default("USD")
+  description           String?
+  sourceAccountId       String?
+  destinationAccountId  String?
+  status                TransactionStatus @default(COMPLETED)
+  idempotencyKey        String?           @unique
+  createdAt             DateTime          @default(now())
+
+  ledgerEntries         LedgerEntry[]
+
+  @@index([reference])
+  @@index([sourceAccountId])
+  @@index([destinationAccountId])
+}
+
+model LedgerEntry {
+  id                String          @id @default(uuid())
+  transactionId     String
+  transaction       Transaction     @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  accountId         String
+  account           Account         @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  entryType         LedgerEntryType // DEBIT or CREDIT
+  amountCents       BigInt          // Integer minor units
+  balanceAfterCents BigInt          // Account balance snapshot immediately after entry
+  sequenceNumber    BigInt          // Global sequential counter for strict order
+  prevHash          String          // SHA-256 hash of previous entry or "GENESIS_HASH"
+  entryHash         String          // SHA-256(prevHash + sequence + txnId + accountId + entryType + amount + balanceAfter + createdAt)
+  createdAt         DateTime        @default(now())
+
+  @@index([accountId])
+  @@index([transactionId])
+  @@index([sequenceNumber])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  actorId      String?
+  actorEmail   String?
+  actorRole    String?
+  action       String   // e.g. "AUTH_LOGIN", "TRANSFER_EXECUTE", "ONBOARDING_APPROVE"
+  resourceType String   // e.g. "USER", "ACCOUNT", "TRANSACTION", "SYSTEM"
+  resourceId   String?
+  status       String   // "SUCCESS" or "FAILURE"
+  metadata     String?  // JSON string
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  @@index([actorId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model IdempotencyKey {
+  id           String    @id @default(uuid())
+  key          String    @unique
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  path         String
+  paramsHash   String
+  statusCode   Int?
+  responseBody String?
+  createdAt    DateTime  @default(now())
+  expiresAt    DateTime
+
+  @@index([key])
+  @@index([userId])
+}
+
