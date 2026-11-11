@@ -39,12 +39,30 @@ export const RegisterPage: React.FC = () => {
         password,
       });
 
-      if (res.data?.success) {
+      if (res.data && typeof res.data === 'object' && res.data.success) {
         login(res.data.data.token, res.data.data.user);
         navigate('/onboarding');
+      } else if (typeof res.data === 'string' && res.data.includes('<!DOCTYPE')) {
+        setError('Cannot reach backend: VITE_API_URL is missing in Vercel. Please add VITE_API_URL and redeploy.');
+      } else {
+        setError(res.data?.error?.message || 'Registration failed. Unexpected server response.');
       }
     } catch (err: any) {
-      setError(err.response?.data?.error?.message || 'Registration failed. Please check inputs.');
+      const backendMessage = err.response?.data?.error?.message;
+      const details = err.response?.data?.error?.details;
+      if (backendMessage) {
+        if (Array.isArray(details) && details.length > 0) {
+          setError(`${backendMessage}: ${details.map((d: any) => d.message || d).join(', ')}`);
+        } else {
+          setError(backendMessage);
+        }
+      } else if (err.response?.status === 405 || (typeof err.response?.data === 'string' && err.response.data.includes('<!DOCTYPE'))) {
+        setError('Cannot reach backend: VITE_API_URL is missing in Vercel. Please add VITE_API_URL and redeploy.');
+      } else if (err.message === 'Network Error' || !err.response) {
+        setError('Cannot connect to backend server. Render backend may be starting up (cold start ~45s) or VITE_API_URL is incorrect.');
+      } else {
+        setError(err.message || 'Registration failed. Please check inputs.');
+      }
     } finally {
       setIsLoading(false);
     }

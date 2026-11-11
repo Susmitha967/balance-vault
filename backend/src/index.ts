@@ -21,12 +21,16 @@ export const app = express();
 app.use(helmet());
 app.use(
   cors({
-    origin: config.frontendUrl || true,
+    origin: (origin, callback) => {
+      // Allow any origin: allows Vercel deployments, localhost, and custom domains
+      callback(null, true);
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-Idempotency-Key'],
   })
 );
+app.options('*', cors());
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));

@@ -22,16 +22,29 @@ export const LoginPage: React.FC = () => {
 
     try {
       const res = await api.post('/api/auth/login', { email, password });
-      if (res.data?.success) {
+      if (res.data && typeof res.data === 'object' && res.data.success) {
         login(res.data.data.token, res.data.data.user);
         if (res.data.data.user.role === 'ADMIN') {
           navigate('/admin');
         } else {
           navigate('/dashboard');
         }
+      } else if (typeof res.data === 'string' && res.data.includes('<!DOCTYPE')) {
+        setError('Cannot reach backend: VITE_API_URL is missing in Vercel. Please add VITE_API_URL and redeploy.');
+      } else {
+        setError(res.data?.error?.message || 'Authentication failed. Unexpected server response.');
       }
     } catch (err: any) {
-      setError(err.response?.data?.error?.message || 'Authentication failed. Please check credentials.');
+      const backendMessage = err.response?.data?.error?.message;
+      if (backendMessage) {
+        setError(backendMessage);
+      } else if (err.response?.status === 405 || (typeof err.response?.data === 'string' && err.response.data.includes('<!DOCTYPE'))) {
+        setError('Cannot reach backend: VITE_API_URL is missing in Vercel. Please add VITE_API_URL and redeploy.');
+      } else if (err.message === 'Network Error' || !err.response) {
+        setError('Cannot connect to backend server. Render backend may be starting up (cold start ~45s) or VITE_API_URL is incorrect.');
+      } else {
+        setError(err.message || 'Authentication failed. Please check credentials.');
+      }
     } finally {
       setIsLoading(false);
     }
