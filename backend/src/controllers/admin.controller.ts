@@ -132,7 +132,7 @@ export class AdminController {
         select: { balanceCents: true },
       });
 
-      const totalBalanceCents = accounts.reduce((sum, acc) => sum + acc.balanceCents, BigInt(0));
+      const totalBalanceCents = accounts.reduce((sum: bigint, acc: any) => sum + acc.balanceCents, BigInt(0));
 
       res.status(200).json({
         success: true,
@@ -268,7 +268,7 @@ export class AdminController {
         return;
       }
 
-      const result = await prisma.$transaction(async (tx) => {
+      const result = await prisma.$transaction(async (tx: any) => {
         const updatedOnboarding = await tx.onboarding.update({
           where: { id },
           data: {

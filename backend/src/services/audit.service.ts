@@ -72,7 +72,7 @@ export class AuditService {
     ]);
 
     return {
-      data: logs.map((log) => ({
+      data: logs.map((log: any) => ({
         ...log,
         metadata: log.metadata ? JSON.parse(log.metadata) : null,
       })),

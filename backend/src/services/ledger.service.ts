@@ -81,7 +81,7 @@ export class LedgerService {
 
     const systemReserveId = await this.getOrCreateSystemReserveAccount();
 
-    return await prisma.$transaction(async (tx) => {
+    return await prisma.$transaction(async (tx: any) => {
       // Lock target account
       const targetAccount = await tx.account.findUnique({
         where: { id: params.accountId },
@@ -233,7 +233,7 @@ export class LedgerService {
       throw new Error('Source and destination accounts must be different.');
     }
 
-    return await prisma.$transaction(async (tx) => {
+    return await prisma.$transaction(async (tx: any) => {
       // 1. Fetch & lock source account
       const sourceAccount = await tx.account.findUnique({
         where: { id: params.sourceAccountId },

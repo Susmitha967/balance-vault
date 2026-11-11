@@ -80,7 +80,7 @@ export const idempotencyMiddleware = async (
             expiresAt,
           },
         })
-        .catch((err) => console.error('Failed to cache idempotency key:', err));
+        .catch((err: any) => console.error('Failed to cache idempotency key:', err));
 
       return originalJson(body);
     };
