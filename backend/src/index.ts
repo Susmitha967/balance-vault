@@ -64,12 +64,13 @@ app.use(errorHandler);
 if (config.env !== 'test') {
   const startServer = async () => {
     await initRedis();
-    app.listen(config.port, () => {
+    const port = typeof config.port === 'number' && !isNaN(config.port) && config.port > 0 ? config.port : 10000;
+    app.listen(port, '0.0.0.0', () => {
       console.log(`=======================================================`);
-      console.log(`🚀 BalanceVault Server running on port ${config.port}`);
+      console.log(`🚀 BalanceVault Server running on port ${port}`);
       console.log(`📊 Mode: ${config.env}`);
-      console.log(`🌐 Health check: http://localhost:${config.port}/health`);
-      console.log(`🔍 Readiness check: http://localhost:${config.port}/ready`);
+      console.log(`🌐 Health check: http://localhost:${port}/health`);
+      console.log(`🔍 Readiness check: http://localhost:${port}/ready`);
       console.log(`=======================================================`);
     });
   };
