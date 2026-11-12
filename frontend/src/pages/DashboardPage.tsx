@@ -157,21 +157,21 @@ export const DashboardPage: React.FC = () => {
 
       {/* Summary Cards */}
       <div className="grid sm:grid-cols-3 gap-6">
-        <Card className="bg-gradient-to-br from-slate-900 to-slate-850">
+        <Card className="border-purple-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-purple-950/20 shadow-lg shadow-purple-500/5">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Total Combined Balance</span>
-            <Wallet className="w-4 h-4 text-emerald-400" />
+            <Wallet className="w-4 h-4 text-purple-400" />
           </div>
           <div className="text-3xl font-extrabold text-slate-100 font-mono tracking-tight">
             {formatCurrency(totalBalanceCents.toString())}
           </div>
-          <div className="mt-3 text-[11px] text-emerald-400 flex items-center space-x-1">
+          <div className="mt-3 text-[11px] text-cyan-400 flex items-center space-x-1">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Reconciled against double-entry journal</span>
           </div>
         </Card>
 
-        <Card>
+        <Card className="border-cyan-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/20 shadow-lg shadow-cyan-500/5">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Active Accounts</span>
             <Badge status={onboardingStatus} size="sm" />
@@ -184,17 +184,17 @@ export const DashboardPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card>
+        <Card className="border-purple-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-purple-950/20 shadow-lg shadow-purple-500/5">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Proof Status</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
           </div>
-          <div className="text-xl font-bold text-emerald-400 font-mono flex items-center space-x-1.5">
+          <div className="text-xl font-bold text-cyan-400 font-mono flex items-center space-x-1.5">
             <ShieldCheck className="w-5 h-5" />
             <span>VERIFIED</span>
           </div>
           <div className="mt-3 text-[11px] text-slate-400 truncate">
-            <Link to="/verify-ledger" className="hover:text-emerald-400 transition-colors">
+            <Link to="/verify-ledger" className="hover:text-cyan-400 transition-colors">
               Inspect SHA-256 hash chain &rarr;
             </Link>
           </div>

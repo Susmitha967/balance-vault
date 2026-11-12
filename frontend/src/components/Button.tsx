@@ -25,10 +25,10 @@ export const Button: React.FC<ButtonProps> = ({
   let variantStyles = '';
   switch (variant) {
     case 'primary':
-      variantStyles = 'bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold focus:ring-emerald-500 shadow-lg shadow-emerald-500/20';
+      variantStyles = 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold focus:ring-cyan-400 shadow-lg shadow-cyan-500/25';
       break;
     case 'secondary':
-      variantStyles = 'bg-slate-800 hover:bg-slate-700 text-slate-100 focus:ring-slate-500 border border-slate-700';
+      variantStyles = 'bg-slate-850 hover:bg-slate-800 text-slate-100 focus:ring-cyan-500 border border-slate-800';
       break;
     case 'outline':
       variantStyles = 'bg-transparent border border-slate-700 hover:border-slate-500 text-slate-200 focus:ring-slate-500';

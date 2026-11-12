@@ -15,38 +15,38 @@ export const Badge: React.FC<BadgeProps> = ({ status, size = 'md' }) => {
     case 'APPROVED':
     case 'COMPLETED':
     case 'SUCCESS':
-      colorStyles = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+      colorStyles = 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30';
       break;
     case 'PENDING':
     case 'PENDING_APPROVAL':
-      colorStyles = 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+      colorStyles = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
       break;
     case 'FROZEN':
     case 'SUSPENDED':
-      colorStyles = 'bg-sky-500/10 text-sky-400 border-sky-500/20';
+      colorStyles = 'bg-sky-500/15 text-sky-400 border-sky-500/30';
       break;
     case 'REJECTED':
     case 'FAILED':
     case 'CLOSED':
     case 'INACTIVE':
-      colorStyles = 'bg-rose-500/10 text-rose-400 border-rose-500/20';
+      colorStyles = 'bg-rose-500/15 text-rose-400 border-rose-500/30';
       break;
     case 'ADMIN':
-      colorStyles = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
+      colorStyles = 'bg-purple-500/15 text-purple-300 border-purple-500/30';
       break;
     case 'USER':
-      colorStyles = 'bg-blue-500/10 text-blue-400 border-blue-500/20';
+      colorStyles = 'bg-blue-500/15 text-blue-300 border-blue-500/30';
       break;
     case 'CHECKING':
     case 'SAVINGS':
     case 'VAULT':
-      colorStyles = 'bg-purple-500/10 text-purple-400 border-purple-500/20';
+      colorStyles = 'bg-purple-500/15 text-purple-300 border-purple-500/30';
       break;
     case 'DEBIT':
-      colorStyles = 'bg-rose-500/10 text-rose-400 border-rose-500/20';
+      colorStyles = 'bg-rose-500/15 text-rose-400 border-rose-500/30';
       break;
     case 'CREDIT':
-      colorStyles = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+      colorStyles = 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30';
       break;
   }
 

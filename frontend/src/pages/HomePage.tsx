@@ -36,7 +36,7 @@ export const HomePage: React.FC = () => {
 
         <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-100 tracking-tight leading-tight">
           Money Movement with a <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F05270] via-[#FB9AA9] to-[#F05270]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A855F7] via-[#818cf8] to-[#00D2FF]">
             Ledger You Can Prove
           </span>
         </h1>
@@ -103,7 +103,7 @@ export const HomePage: React.FC = () => {
         </Card>
 
         <Card className="hover:border-slate-700 transition-colors">
-          <div className="w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mb-4">
+          <div className="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
             <History className="w-5 h-5" />
           </div>
           <h3 className="text-lg font-bold text-slate-100">Tamper-Evident Audit Trail</h3>

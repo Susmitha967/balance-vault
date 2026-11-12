@@ -72,25 +72,25 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Metric Cards Grid */}
+      {/* Metric Cards Grid matching the Neon Cyan + Purple Dashboard theme */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
+        <Card className="border-purple-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-purple-950/20 shadow-lg shadow-purple-500/5">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Total Account Holders</span>
-            <Users className="w-4 h-4 text-indigo-400" />
+            <Users className="w-4 h-4 text-purple-400" />
           </div>
           <div className="text-3xl font-extrabold text-slate-100 font-mono">
             {metrics?.users.total || 0}
           </div>
           <div className="mt-2 text-xs text-slate-400">
-            <span className="text-emerald-400 font-medium">{metrics?.users.active || 0} active</span> • {metrics?.users.inactive || 0} inactive
+            <span className="text-cyan-400 font-medium">{metrics?.users.active || 0} active</span> • {metrics?.users.inactive || 0} inactive
           </div>
         </Card>
 
-        <Card>
+        <Card className="border-cyan-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/20 shadow-lg shadow-cyan-500/5">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Client Balances Total</span>
-            <Wallet className="w-4 h-4 text-emerald-400" />
+            <Wallet className="w-4 h-4 text-cyan-400" />
           </div>
           <div className="text-2xl font-extrabold text-slate-100 font-mono">
             {metrics ? `$${metrics.accounts.totalBalanceDollars}` : '$0.00'}
@@ -100,10 +100,10 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card>
+        <Card className="border-purple-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-purple-950/20 shadow-lg shadow-purple-500/5">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Total Transactions</span>
-            <ArrowLeftRight className="w-4 h-4 text-rose-400" />
+            <ArrowLeftRight className="w-4 h-4 text-purple-400" />
           </div>
           <div className="text-3xl font-extrabold text-slate-100 font-mono">
             {metrics?.transactions.total || 0}
@@ -113,12 +113,12 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card className="border-emerald-500/30">
+        <Card className="border-cyan-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/20 shadow-lg shadow-cyan-500/5">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Ledger Integrity</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
           </div>
-          <div className="text-xl font-bold text-emerald-400 font-mono flex items-center space-x-1.5">
+          <div className="text-xl font-bold text-cyan-400 font-mono flex items-center space-x-1.5">
             <CheckCircle2 className="w-5 h-5" />
             <span>HASH-PROVEN</span>
           </div>

@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    @apply bg-slate-950 text-slate-100 selection:bg-crimson/30 selection:text-rose-300;
-    background-color: #100B12;
+    @apply bg-slate-950 text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200;
+    background-color: #0B0E17;
   }
 }
 
@@ -20,15 +20,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #100B12;
+  background: #0B0E17;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2d2033;
+  background: #1D243B;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #F05270;
+  background: #00D2FF;
 }
 
