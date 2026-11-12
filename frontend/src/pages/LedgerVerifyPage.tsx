@@ -82,12 +82,12 @@ export const LedgerVerifyPage: React.FC = () => {
           </p>
         </Card>
 
-        <Card className="bg-slate-900 border-cyan-500/30">
+        <Card className="bg-slate-900 border-rose-500/30">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-mono text-slate-400">Balance Reconciliation</span>
-            <Database className="w-4 h-4 text-cyan-400" />
+            <Database className="w-4 h-4 text-rose-400" />
           </div>
-          <div className="text-2xl font-bold font-mono text-cyan-400 flex items-center space-x-2">
+          <div className="text-2xl font-bold font-mono text-rose-400 flex items-center space-x-2">
             <CheckCircle2 className="w-6 h-6" />
             <span>ZERO DRIFT</span>
           </div>

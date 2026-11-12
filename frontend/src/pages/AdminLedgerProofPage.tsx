@@ -76,15 +76,15 @@ export const AdminLedgerProofPage: React.FC = () => {
           </p>
         </Card>
 
-        <Card className={reconciliation?.success ? 'border-cyan-500/40' : 'border-rose-500/40'}>
+        <Card className={reconciliation?.success ? 'border-primary/40 shadow-lg shadow-primary/5' : 'border-rose-500/40'}>
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xs font-mono text-slate-400 uppercase">Balance Reconciliation</span>
               <div className="text-2xl font-extrabold font-mono mt-1 flex items-center space-x-2">
                 {reconciliation?.success ? (
                   <>
-                    <CheckCircle2 className="w-6 h-6 text-cyan-400" />
-                    <span className="text-cyan-400">100% RECONCILED</span>
+                    <CheckCircle2 className="w-6 h-6 text-rose-400" />
+                    <span className="text-rose-400">100% RECONCILED</span>
                   </>
                 ) : (
                   <>

@@ -23,7 +23,7 @@ export const Badge: React.FC<BadgeProps> = ({ status, size = 'md' }) => {
       break;
     case 'FROZEN':
     case 'SUSPENDED':
-      colorStyles = 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20';
+      colorStyles = 'bg-sky-500/10 text-sky-400 border-sky-500/20';
       break;
     case 'REJECTED':
     case 'FAILED':

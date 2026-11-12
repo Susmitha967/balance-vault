@@ -103,7 +103,7 @@ export const AdminDashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Total Transactions</span>
-            <ArrowLeftRight className="w-4 h-4 text-cyan-400" />
+            <ArrowLeftRight className="w-4 h-4 text-rose-400" />
           </div>
           <div className="text-3xl font-extrabold text-slate-100 font-mono">
             {metrics?.transactions.total || 0}
